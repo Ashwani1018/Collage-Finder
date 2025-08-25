@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Finder - Discover Your Perfect Educational Institution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-background {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .filter-transition {
+            transition: all 0.3s ease;
+        }
+        .college-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .reference-card {
+            background: #f8fafc;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        .reference-card:hover {
+            transform: translateX(5px);
+            background: #edf2f7;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-indigo-600">
+                            <i class="fas fa-graduation-cap mr-2"></i>CollegeFinder
+                        </h1>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#search" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Search</a>
+                        <a href="#colleges" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Colleges</a>
+                        <a href="#references" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">References</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition duration-300">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-background text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Find Your Perfect College Match
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Discover institutions that align with your academic goals and career aspirations
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <button class="bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                        Start Searching
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Advanced College Search
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Filter colleges by location, programs, and preferences
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-gray-50 p-6 rounded-lg filter-transition hover:bg-indigo-50">
+                    <div class="text-center">
+                        <i class="fas fa-map-marker-alt text-3xl text-indigo-600 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Location</h3>
+                        <select class="w-full p-2 border border-gray-300 rounded-md">
+                            <option>Any Location</option>
+                            <option>North America</option>
+                            <option>Europe</option>
+                            <option>Asia</option>
+                            <option>Australia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg filter-transition hover:bg-indigo-50">
+                    <div class="text-center">
+                        <i class="fas fa-book text-3xl text-indigo-600 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Program Type</h3>
+                        <select class="w-full p-2 border border-gray-300 rounded-md">
+                            <option>All Programs</option>
+                            <option>Engineering</option>
+                            <option>Business</option>
+                            <option>Arts & Sciences</option>
+                            <option>Medicine</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg filter-transition hover:bg-indigo-50">
+                    <div class="text-center">
+                        <i class="fas fa-dollar-sign text-3xl text-indigo-600 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Tuition Range</h3>
+                        <select class="w-full p-2 border border-gray-300 rounded-md">
+                            <option>Any Budget</option>
+                            <option>Under $10,000</option>
+                            <option>$10,000 - $20,000</option>
+                            <option>$20,000 - $30,000</option>
+                            <option>Over $30,000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg filter-transition hover:bg-indigo-50">
+                    <div class="text-center">
+                        <i class="fas fa-star text-3xl text-indigo-600 mb-4"></i>
+                        <h3 class="font-semibold mb-2">Ranking</h3>
+                        <select class="w-full p-2 border border-gray-300 rounded-md">
+                            <option>Any Ranking</option>
+                            <option>Top 100</option>
+                            <option>Top 50</option>
+                            <option>Top 25</option>
+                            <option>Top 10</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="bg-indigo-600 text-white px-12 py-4 rounded-full font-semibold text-lg hover:bg-indigo-700 transition duration-300">
+                    <i class="fas fa-search mr-2"></i>Find Colleges
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colleges Section -->
+    <section id="colleges" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Featured Colleges & Universities
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Discover top institutions from around the world
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- College Card 1 -->
+                <div class="college-card card-hover shadow-md">
+                    <div class="college-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/731b9ad1-f0c6-49cd-b2f5-269ee46af17e.png" alt="Historic university campus with ivy-covered brick buildings and manicured lawns in autumn colors" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML='<div class=\'h-48 flex items-center justify-center text-white text-xl font-bold\'>Stanford University</div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Stanford University</h3>
+                        <p class="text-gray-600 mb-4">Palo Alto, California</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
+                                Ranking: #3
+                            </span>
+                            <span class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </span>
+                        </div>
+                        <p class="text-gray-700 mb-4">World-renowned research university with exceptional programs in technology and entrepreneurship.</p>
+                        <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- College Card 2 -->
+                <div class="college-card card-hover shadow-md">
+                    <div class="college-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a50467d5-1f98-46b7-a03a-9444d23fc873.png" alt="Modern university campus with glass architecture and sustainable green building design in urban setting" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML='<div class=\'h-48 flex items-center justify-center text-white text-xl font-bold\'>MIT</div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">MIT</h3>
+                        <p class="text-gray-600 mb-4">Cambridge, Massachusetts</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
+                                Ranking: #1
+                            </span>
+                            <span class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <p class="text-gray-700 mb-4">Leading institution for science, technology, and engineering with cutting-edge research facilities.</p>
+                        <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- College Card 3 -->
+                <div class="college-card card-hover shadow-md">
+                    <div class="college-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f449b00d-83ae-46c2-8907-1ff1e5f26cec.png" alt="Traditional Oxford college with medieval architecture, stone buildings, and tranquil courtyards" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML='<div class=\'h-48 flex items-center justify-center text-white text-xl font-bold\'>University of Oxford</div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">University of Oxford</h3>
+                        <p class="text-gray-600 mb-4">Oxford, United Kingdom</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
+                                Ranking: #2
+                            </span>
+                            <span class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <p class="text-gray-700 mb-4">One of the world's oldest and most prestigious universities with a rich academic tradition.</p>
+                        <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- College Card 4 -->
+                <div class="college-card card-hover shadow-md">
+                    <div class="college-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3e1548f3-228f-48ac-a2ed-002096ce0c74.png" alt="Harvard University campus with historic red brick buildings and iconic statue in autumn setting" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML='<div class=\'h-48 flex items-center justify-center text-white text-xl font-bold\'>Harvard University</div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Harvard University</h3>
+                        <p class="text-gray-600 mb-4">Cambridge, Massachusetts</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
+                                Ranking: #5
+                            </span>
+                            <span class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <p class="text-gray-700 mb-4">Ivy League institution known for excellence in law, business, medicine, and liberal arts.</p>
+                        <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- College Card 5 -->
+                <div class="college-card card-hover shadow-md">
+                    <div class="college-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6980646a-09b7-40aa-8cd0-b38d5b42b079.png" alt="Cambridge University with Gothic architecture, river views, and historic college buildings" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML='<div class=\'h-48 flex items-center justify-center text-white text-xl font-bold\'>University of Cambridge</div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">University of Cambridge</h3>
+                        <p class="text-gray-600 mb-4">Cambridge, United Kingdom</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
+                                Ranking: #4
+                            </span>
+                            <span class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <p class="text-gray-700 mb-4">World-class research university with collegiate system and strong science programs.</p>
+                        <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- College Card 6 -->
+                <div class="college-card card-hover shadow-md">
+                    <div class="college-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5b9f4c56-0e1f-47e4-9670-62fe27215924.png" alt="California Institute of Technology campus with modern science buildings and research facilities" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.parentElement.innerHTML='<div class=\'h-48 flex items-center justify-center text-white text-xl font-bold\'>Caltech</div>'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Caltech</h3>
+                        <p class="text-gray-600 mb-4">Pasadena, California</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
+                                Ranking: #7
+                            </span>
+                            <span class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </span>
+                        </div>
+                        <p class="text-gray-700 mb-4">Small but prestigious institution focused on science and engineering research and education.</p>
+                        <button class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-white text-indigo-600 border-2 border-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-indigo-50 transition duration-300">
+                    Load More Colleges
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    References
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Academic and research sources for college information and rankings
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Reference 1 -->
+                <div class="reference-card p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-book text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg">National Center for Education Statistics</h3>
+                            <p class="text-gray-600 text-sm">U.S. Department of Education</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        <em>Digest of Education Statistics 2021</em>. Comprehensive data on educational institutions, enrollment, and outcomes.
+                    </p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        View Reference <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Reference 2 -->
+                <div class="reference-card p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-chart-line text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg">College Board</h3>
+                            <p class="text-gray-600 text-sm">Research and Analysis Division</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        <em>Trends in College Pricing 2021</em>. Analysis of tuition costs, financial aid, and economic trends in higher education.
+                    </p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        View Reference <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Reference 3 -->
+                <div class="reference-card p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-trophy text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg">U.S. News & World Report</h3>
+                            <p class="text-gray-600 text-sm">Education Rankings</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        <em>Best Colleges Rankings 2022</em>. Annual ranking of colleges and universities based on academic quality and performance metrics.
+                    </p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        View Reference <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Reference 4 -->
+                <div class="reference-card p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-globe text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg">Times Higher Education</h3>
+                            <p class="text-gray-600 text-sm">World University Rankings</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        <em>World University Rankings 2022</em>. Global ranking system evaluating research, teaching, and international outlook.
+                    </p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        View Reference <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Reference 5 -->
+                <div class="reference-card p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-graduation-cap text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg">QS World University Rankings</h3>
+                            <p class="text-gray-600 text-sm">International Education</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        <em>QS World University Rankings 2022</em>. Comprehensive global rankings based on academic reputation and employer recognition.
+                    </p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        View Reference <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Reference 6 -->
+                <div class="reference-card p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-university text-indigo-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg">Institute of Education Sciences</h3>
+                            <p class="text-gray-600 text-sm">U.S. Department of Education</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        <em>The Condition of Education 2021</em>. Annual report on the state of education in the United States, including postsecondary trends.
+                    </p>
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">
+                        View Reference <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">CollegeFinder</h3>
+                    <p class="text-gray-400">
+                        Helping students find their perfect educational match since 2023.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#search" class="text-gray-400 hover:text-white">Search</a></li>
+                        <li><a href="#colleges" class="text-gray-400 hover:text-white">Colleges</a></li>
+                        <li><a href="#references" class="text-gray-400 hover:text-white">References</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">College Rankings</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Admission Tips</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Financial Aid</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>info@collegefinder.edu
+                    </p>
+                    </div>
+                  </div>
+                </div>
+</footer>
+</body>
+</html>
